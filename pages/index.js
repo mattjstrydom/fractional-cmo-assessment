@@ -142,6 +142,32 @@ export default function Home() {
       setCurrentQuestion(currentQuestion + 1);
     } else {
       setScreen('loading');
+      // Auto-submit after 25 seconds if no email provided
+      setTimeout(() => {
+        if (!loading) {
+          handleAutoSubmit();
+        }
+      }, 25000);
+    }
+  };
+
+  const handleAutoSubmit = async () => {
+    setLoading(true);
+    setError('');
+
+    try {
+      const response = await axios.post('/api/analyze', {
+        answers,
+        email: email || '' // Send empty string if no email
+      });
+
+      setAssessment(response.data.assessment);
+      setScreen('results');
+    } catch (err) {
+      setError('Something went wrong. Please try again.');
+      console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -283,12 +309,12 @@ export default function Home() {
                 Analyzing your tech stack...
               </h2>
               <p className="text-gray-600 mb-8">
-                This takes 15-20 seconds. Don't want to wait?
+                This takes 20-30 seconds. Want us to email it instead?
               </p>
-              
+
               <form onSubmit={handleEmailSubmit} className="max-w-md mx-auto">
                 <p className="text-sm text-gray-700 mb-4">
-                  Enter your email and we'll send your full assessment in 2 minutes
+                  Enter your email and we'll send your assessment (or wait and we'll show it here)
                 </p>
                 <input
                   type="email"

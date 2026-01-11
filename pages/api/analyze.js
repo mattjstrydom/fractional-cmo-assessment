@@ -85,7 +85,7 @@ export default async function handler(req, res) {
 
   const { answers, email } = req.body;
 
-  if (!answers || !email) {
+  if (!answers) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
 
@@ -147,47 +147,60 @@ Write the assessment now based on their specific answers. Be specific, be direct
 
     const assessment = claudeResponse.data.content[0].text;
 
-    // Send to both n8n and Airtable in parallel (both will attempt even if one fails)
-    const webhookPromise = axios.post(N8N_WEBHOOK_URL, {
-      email,
-      answers: formatted,
-      assessment,
-      timestamp: new Date().toISOString()
-    }).catch(err => {
-      console.error('n8n webhook failed:', err.message);
-      // Don't throw - let Airtable still succeed
-    });
+    // Send to n8n and Airtable only if email is provided
+    const promises = [];
 
-    const airtablePromise = axios.post(
-      `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${AIRTABLE_TABLE_NAME}`,
-      {
-        fields: {
-          'Email': email,
-          'ARR': formatted.arr,
-          'Team Size': formatted.team_size,
-          'CRM': formatted.crm,
-          'Response Time': formatted.response_time,
-          'Running Outbound': formatted.outbound,
-          'Challenges': formatted.challenges,
-          'Dedicated Person': formatted.dedicated_person,
-          'Budget': formatted.budget,
-          'Assessment': assessment,
-          'Timestamp': new Date().toISOString()
-        }
-      },
-      {
-        headers: {
-          'Authorization': `Bearer ${AIRTABLE_PAT}`,
-          'Content-Type': 'application/json'
-        }
-      }
-    ).catch(err => {
-      console.error('Airtable save failed:', err.response?.data || err.message);
-      // Don't throw - let n8n still succeed
-    });
+    if (email) {
+      // Send to n8n webhook
+      const webhookPromise = axios.post(N8N_WEBHOOK_URL, {
+        email,
+        answers: formatted,
+        assessment,
+        timestamp: new Date().toISOString()
+      }).catch(err => {
+        console.error('n8n webhook failed:', err.response?.data || err.message);
+        // Don't throw - let Airtable still succeed
+      });
+      promises.push(webhookPromise);
 
-    // Wait for both to complete (even if one fails)
-    await Promise.all([webhookPromise, airtablePromise]);
+      // Send to Airtable
+      const airtablePromise = axios.post(
+        `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${AIRTABLE_TABLE_NAME}`,
+        {
+          fields: {
+            'Email': email,
+            'ARR': formatted.arr,
+            'Team Size': formatted.team_size,
+            'CRM': formatted.crm,
+            'Response Time': formatted.response_time,
+            'Running Outbound': formatted.outbound,
+            'Challenges': formatted.challenges,
+            'Dedicated Person': formatted.dedicated_person,
+            'Budget': formatted.budget,
+            'Assessment': assessment,
+            'Timestamp': new Date().toISOString()
+          }
+        },
+        {
+          headers: {
+            'Authorization': `Bearer ${AIRTABLE_PAT}`,
+            'Content-Type': 'application/json'
+          }
+        }
+      ).catch(err => {
+        console.error('Airtable save failed:', err.response?.data || err.message);
+        if (err.response?.data) {
+          console.error('Airtable error details:', JSON.stringify(err.response.data, null, 2));
+        }
+        // Don't throw - let the response still succeed
+      });
+      promises.push(airtablePromise);
+
+      // Wait for both to complete (even if one fails)
+      await Promise.all(promises);
+    } else {
+      console.log('No email provided, skipping n8n and Airtable');
+    }
 
     return res.status(200).json({ assessment });
 
