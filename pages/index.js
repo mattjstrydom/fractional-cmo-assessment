@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import Head from 'next/head';
 
@@ -111,6 +111,19 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  // Auto-submit after 30 seconds when on loading screen
+  useEffect(() => {
+    let timer;
+    if (screen === 'loading' && !loading) {
+      timer = setTimeout(() => {
+        handleAutoSubmit();
+      }, 30000);
+    }
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
+  }, [screen, loading]);
+
   const handleAnswer = (questionId, value) => {
     const question = questions[currentQuestion];
     
@@ -142,12 +155,6 @@ export default function Home() {
       setCurrentQuestion(currentQuestion + 1);
     } else {
       setScreen('loading');
-      // Auto-submit after 25 seconds if no email provided
-      setTimeout(() => {
-        if (!loading) {
-          handleAutoSubmit();
-        }
-      }, 25000);
     }
   };
 
@@ -224,6 +231,13 @@ export default function Home() {
           
           {screen === 'landing' && (
             <div className="text-center">
+              <div className="mb-8 flex justify-center">
+                <img
+                  src="https://framerusercontent.com/images/DkInSceXIOBdDaxAVwE3omr70M.png"
+                  alt="GrowthStack"
+                  className="h-12 md:h-16"
+                />
+              </div>
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
                 Is Your GTM Stack Actually Working For You?
               </h1>
@@ -309,7 +323,7 @@ export default function Home() {
                 Analyzing your tech stack...
               </h2>
               <p className="text-gray-600 mb-8">
-                This takes 20-30 seconds. Want us to email it instead?
+                This can take up to 1 minute. Don't want to wait?
               </p>
 
               <form onSubmit={handleEmailSubmit} className="max-w-md mx-auto">
