@@ -1,0 +1,363 @@
+import { useState } from 'react';
+import axios from 'axios';
+import Head from 'next/head';
+
+const questions = [
+  {
+    id: 'arr',
+    question: "What's your current ARR?",
+    type: 'single',
+    options: [
+      { value: 'under_1m', label: 'Under $1M' },
+      { value: '1m_5m', label: '$1M - $5M' },
+      { value: '5m_10m', label: '$5M - $10M' },
+      { value: '10m_20m', label: '$10M - $20M' },
+      { value: '20m_plus', label: '$20M+' }
+    ]
+  },
+  {
+    id: 'team_size',
+    question: 'How many people on your team?',
+    type: 'single',
+    options: [
+      { value: '1_10', label: '1-10' },
+      { value: '11_25', label: '11-25' },
+      { value: '26_50', label: '26-50' },
+      { value: '51_100', label: '51-100' },
+      { value: '100_plus', label: '100+' }
+    ]
+  },
+  {
+    id: 'crm',
+    question: 'What CRM are you currently using?',
+    type: 'single',
+    options: [
+      { value: 'hubspot', label: 'HubSpot' },
+      { value: 'pipedrive', label: 'Pipedrive' },
+      { value: 'salesforce', label: 'Salesforce' },
+      { value: 'activecampaign', label: 'ActiveCampaign' },
+      { value: 'other', label: 'Other' },
+      { value: 'none', label: 'None yet' }
+    ]
+  },
+  {
+    id: 'response_time',
+    question: 'How long does it typically take for your team to respond to a new lead?',
+    type: 'single',
+    options: [
+      { value: 'under_30min', label: 'Under 30 minutes' },
+      { value: '30min_2hrs', label: '30 minutes - 2 hours' },
+      { value: '2_4hrs', label: '2-4 hours' },
+      { value: '4_8hrs', label: '4-8 hours' },
+      { value: '8hrs_plus', label: '8+ hours' },
+      { value: 'not_sure', label: 'Not sure' }
+    ]
+  },
+  {
+    id: 'outbound',
+    question: 'Are you currently running cold outbound campaigns?',
+    type: 'single',
+    options: [
+      { value: 'yes', label: 'Yes' },
+      { value: 'no', label: 'No' },
+      { value: 'planning', label: 'Planning to' }
+    ]
+  },
+  {
+    id: 'challenges',
+    question: "What's your biggest GTM challenge right now? (Pick top 2)",
+    type: 'multiple',
+    max: 2,
+    options: [
+      { value: 'slow_response', label: 'Slow lead response' },
+      { value: 'data_quality', label: 'Data quality issues' },
+      { value: 'reporting', label: 'Poor reporting' },
+      { value: 'integrations', label: "Tools don't talk to each other" },
+      { value: 'adoption', label: "Team isn't using the tools" },
+      { value: 'other', label: 'Something else' }
+    ]
+  },
+  {
+    id: 'dedicated_person',
+    question: 'Do you have someone dedicated to managing your GTM tools?',
+    type: 'single',
+    options: [
+      { value: 'full_time', label: 'Yes, full-time' },
+      { value: 'part_time', label: 'Yes, part-time' },
+      { value: 'no', label: 'No' },
+      { value: 'thats_me', label: "That's me" }
+    ]
+  },
+  {
+    id: 'budget',
+    question: 'What's your budget for fixing this?',
+    type: 'single',
+    options: [
+      { value: 'under_5k', label: 'Under $5k' },
+      { value: '5k_15k', label: '$5k - $15k' },
+      { value: '15k_30k', label: '$15k - $30k' },
+      { value: '30k_plus', label: '$30k+' },
+      { value: 'not_sure', label: 'Not sure yet' }
+    ]
+  }
+];
+
+export default function Home() {
+  const [screen, setScreen] = useState('landing'); // landing, quiz, loading, results
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [answers, setAnswers] = useState({});
+  const [email, setEmail] = useState('');
+  const [assessment, setAssessment] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleAnswer = (questionId, value) => {
+    const question = questions[currentQuestion];
+    
+    if (question.type === 'multiple') {
+      const current = answers[questionId] || [];
+      const newAnswers = current.includes(value)
+        ? current.filter(v => v !== value)
+        : current.length < question.max
+          ? [...current, value]
+          : current;
+      setAnswers({ ...answers, [questionId]: newAnswers });
+    } else {
+      setAnswers({ ...answers, [questionId]: value });
+    }
+  };
+
+  const canProceed = () => {
+    const question = questions[currentQuestion];
+    const answer = answers[question.id];
+    
+    if (question.type === 'multiple') {
+      return answer && answer.length > 0;
+    }
+    return answer !== undefined;
+  };
+
+  const nextQuestion = () => {
+    if (currentQuestion < questions.length - 1) {
+      setCurrentQuestion(currentQuestion + 1);
+    } else {
+      setScreen('loading');
+    }
+  };
+
+  const handleEmailSubmit = async (e) => {
+    e.preventDefault();
+    if (!email || !email.includes('@')) {
+      setError('Please enter a valid email address');
+      return;
+    }
+    
+    setLoading(true);
+    setError('');
+    
+    try {
+      const response = await axios.post('/api/analyze', {
+        answers,
+        email
+      });
+      
+      setAssessment(response.data.assessment);
+      setScreen('results');
+    } catch (err) {
+      setError('Something went wrong. Please try again.');
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getOptionLabel = (questionId, value) => {
+    const question = questions.find(q => q.id === questionId);
+    if (!question) return value;
+    
+    if (Array.isArray(value)) {
+      return value.map(v => {
+        const option = question.options.find(o => o.value === v);
+        return option ? option.label : v;
+      }).join(', ');
+    }
+    
+    const option = question.options.find(o => o.value === value);
+    return option ? option.label : value;
+  };
+
+  return (
+    <>
+      <Head>
+        <title>GTM Stack Assessment | GrowthStack</title>
+        <meta name="description" content="Find out if your GTM tech stack is actually working for your business" />
+      </Head>
+
+      <div className="min-h-screen bg-dark flex items-center justify-center p-4">
+        <div className="max-w-2xl w-full">
+          
+          {screen === 'landing' && (
+            <div className="text-center">
+              <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
+                Is Your GTM Stack Actually Working For You?
+              </h1>
+              <p className="text-xl text-gray-300 mb-8">
+                Find out in 2 minutes if your tech stack is helping or hurting your growth. 
+                Get a personalized assessment of what's working and what's broken.
+              </p>
+              <button
+                onClick={() => setScreen('quiz')}
+                className="bg-primary hover:bg-red-600 text-white font-semibold px-8 py-4 rounded-lg text-lg transition-colors"
+              >
+                Start Assessment
+              </button>
+            </div>
+          )}
+
+          {screen === 'quiz' && (
+            <div className="bg-white rounded-lg p-8">
+              <div className="mb-6">
+                <div className="flex justify-between text-sm text-gray-600 mb-2">
+                  <span>Question {currentQuestion + 1} of {questions.length}</span>
+                  <span>{Math.round(((currentQuestion + 1) / questions.length) * 100)}%</span>
+                </div>
+                <div className="w-full bg-gray-200 rounded-full h-2">
+                  <div
+                    className="bg-primary h-2 rounded-full transition-all duration-300"
+                    style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }}
+                  />
+                </div>
+              </div>
+
+              <h2 className="text-2xl font-bold text-dark mb-6">
+                {questions[currentQuestion].question}
+              </h2>
+
+              <div className="space-y-3 mb-8">
+                {questions[currentQuestion].options.map((option) => {
+                  const isSelected = questions[currentQuestion].type === 'multiple'
+                    ? (answers[questions[currentQuestion].id] || []).includes(option.value)
+                    : answers[questions[currentQuestion].id] === option.value;
+
+                  return (
+                    <button
+                      key={option.value}
+                      onClick={() => handleAnswer(questions[currentQuestion].id, option.value)}
+                      className={`w-full text-left px-6 py-4 rounded-lg border-2 transition-all ${
+                        isSelected
+                          ? 'border-primary bg-red-50 text-dark'
+                          : 'border-gray-200 hover:border-gray-300 text-gray-700'
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex justify-between">
+                <button
+                  onClick={() => setCurrentQuestion(Math.max(0, currentQuestion - 1))}
+                  disabled={currentQuestion === 0}
+                  className="px-6 py-3 text-gray-600 disabled:text-gray-400 disabled:cursor-not-allowed"
+                >
+                  Back
+                </button>
+                <button
+                  onClick={nextQuestion}
+                  disabled={!canProceed()}
+                  className="bg-primary hover:bg-red-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold px-8 py-3 rounded-lg transition-colors"
+                >
+                  {currentQuestion === questions.length - 1 ? 'Get Results' : 'Next'}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {screen === 'loading' && (
+            <div className="bg-white rounded-lg p-8 text-center">
+              <div className="mb-6">
+                <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+              </div>
+              <h2 className="text-2xl font-bold text-dark mb-4">
+                Analyzing your tech stack...
+              </h2>
+              <p className="text-gray-600 mb-8">
+                This takes 15-20 seconds. Don't want to wait?
+              </p>
+              
+              <form onSubmit={handleEmailSubmit} className="max-w-md mx-auto">
+                <p className="text-sm text-gray-700 mb-4">
+                  Enter your email and we'll send your full assessment in 2 minutes
+                </p>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="your@email.com"
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg mb-3 focus:border-primary focus:outline-none"
+                  required
+                />
+                {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-primary hover:bg-red-600 disabled:bg-gray-400 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
+                >
+                  {loading ? 'Analyzing...' : 'Get My Assessment'}
+                </button>
+              </form>
+            </div>
+          )}
+
+          {screen === 'results' && (
+            <div className="bg-white rounded-lg p-8">
+              <h2 className="text-3xl font-bold text-dark mb-6">
+                Your GTM Stack Assessment
+              </h2>
+              
+              <div className="prose prose-lg max-w-none mb-8">
+                {assessment.split('\n\n').map((paragraph, i) => (
+                  <p key={i} className="text-gray-700 mb-4">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+
+              <div className="bg-gray-50 rounded-lg p-6 mb-8">
+                <h3 className="font-semibold text-dark mb-4">What you told us:</h3>
+                <div className="space-y-2 text-sm text-gray-600">
+                  {Object.entries(answers).map(([key, value]) => {
+                    const question = questions.find(q => q.id === key);
+                    return (
+                      <div key={key}>
+                        <span className="font-medium">{question?.question}</span>
+                        <br />
+                        <span>{getOptionLabel(key, value)}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="text-center">
+                <a
+                  href="https://growthstackhq.com/discovery-call"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block bg-primary hover:bg-red-600 text-white font-semibold px-8 py-4 rounded-lg text-lg transition-colors"
+                >
+                  Book a 20-Minute Diagnostic Call
+                </a>
+                <p className="text-sm text-gray-600 mt-4">
+                  No pressure. We'll look at your setup and tell you exactly what we'd fix.
+                </p>
+              </div>
+            </div>
+          )}
+          
+        </div>
+      </div>
+    </>
+  );
+}
