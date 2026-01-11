@@ -328,8 +328,11 @@ export default function Home() {
               </p>
 
               <form onSubmit={handleEmailSubmit} className="max-w-md mx-auto">
-                <p className="text-sm text-gray-700 mb-4">
-                  Enter your email and we'll send your assessment (or wait and we'll show it here)
+                <p className="text-sm text-gray-700 mb-2">
+                  Enter your email and we'll send your assessment
+                </p>
+                <p className="text-xs text-gray-500 mb-4 text-center">
+                  (or wait and we'll show it here)
                 </p>
                 <input
                   type="email"
@@ -395,11 +398,11 @@ export default function Home() {
                 <div className="space-y-3">
                   <div className="flex items-start">
                     <span className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5 flex-shrink-0">1</span>
-                    <p className="text-gray-700">Book a 15-minute diagnostic call where I'll screen share your actual setup</p>
+                    <p className="text-gray-700">Book a 15-minute diagnostic call where we'll screen share your actual setup</p>
                   </div>
                   <div className="flex items-start">
                     <span className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5 flex-shrink-0">2</span>
-                    <p className="text-gray-700">I'll show you exactly what's broken and 2-3 quick fixes you can implement immediately</p>
+                    <p className="text-gray-700">We'll help you spot what's broken and 2-3 quick fixes you can implement immediately</p>
                   </div>
                   <div className="flex items-start">
                     <span className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5 flex-shrink-0">3</span>
