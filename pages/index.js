@@ -90,7 +90,7 @@ const questions = [
   },
   {
     id: 'budget',
-    question: 'What's your budget for fixing this?',
+    question: 'What\'s your budget for fixing this?',
     type: 'single',
     options: [
       { value: 'under_5k', label: 'Under $5k' },
