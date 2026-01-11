@@ -321,7 +321,7 @@ export default function Home() {
                 <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
               </div>
               <h2 className="text-2xl font-bold text-dark mb-4">
-                Analyzing your tech stack...
+                Analyzing your GTM stack...
               </h2>
               <p className="text-gray-600 mb-8">
                 This can take up to 1 minute. Don't want to wait?
@@ -352,48 +352,101 @@ export default function Home() {
           )}
 
           {screen === 'results' && (
-            <div className="bg-white rounded-lg p-8">
-              <h2 className="text-3xl font-bold text-dark mb-6">
-                Your GTM Stack Assessment
-              </h2>
-              
-              <div className="prose prose-lg max-w-none mb-8">
-                {assessment.split('\n\n').map((paragraph, i) => (
-                  <p key={i} className="text-gray-700 mb-4">
-                    {paragraph}
-                  </p>
-                ))}
+            <div className="bg-white rounded-lg p-6 md:p-8 max-w-4xl mx-auto">
+              {/* Header with Status Badge */}
+              <div className="text-center mb-8">
+                <div className="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                  ✓ Assessment Complete
+                </div>
+                <h2 className="text-3xl md:text-4xl font-bold text-dark mb-2">
+                  Your GTM Stack Assessment
+                </h2>
+                <p className="text-gray-600">
+                  Here's what we found based on your answers
+                </p>
               </div>
 
-              <div className="bg-gray-50 rounded-lg p-6 mb-8">
-                <h3 className="font-semibold text-dark mb-4">What you told us:</h3>
-                <div className="space-y-2 text-sm text-gray-600">
-                  {Object.entries(answers).map(([key, value]) => {
-                    const question = questions.find(q => q.id === key);
-                    return (
-                      <div key={key}>
-                        <span className="font-medium">{question?.question}</span>
-                        <br />
-                        <span>{getOptionLabel(key, value)}</span>
-                      </div>
-                    );
-                  })}
+              {/* TL;DR Box */}
+              <div className="bg-primary/5 border-l-4 border-primary rounded-r-lg p-6 mb-8">
+                <h3 className="text-lg font-bold text-dark mb-3 flex items-center">
+                  <span className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-2">!</span>
+                  TL;DR
+                </h3>
+                <p className="text-gray-700 leading-relaxed">
+                  {assessment.split('\n\n')[0]}
+                </p>
+              </div>
+
+              {/* Full Assessment */}
+              <div className="mb-8">
+                <h3 className="text-2xl font-bold text-dark mb-4">The Full Picture</h3>
+                <div className="space-y-4">
+                  {assessment.split('\n\n').slice(1).map((paragraph, i) => (
+                    <p key={i} className="text-gray-700 text-lg leading-relaxed">
+                      {paragraph}
+                    </p>
+                  ))}
                 </div>
               </div>
 
-              <div className="text-center">
+              {/* What's Next Section */}
+              <div className="bg-gray-50 rounded-lg p-6 mb-8">
+                <h3 className="text-xl font-bold text-dark mb-4">What Happens Next?</h3>
+                <div className="space-y-3">
+                  <div className="flex items-start">
+                    <span className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5 flex-shrink-0">1</span>
+                    <p className="text-gray-700">Book a 15-minute diagnostic call where I'll screen share your actual setup</p>
+                  </div>
+                  <div className="flex items-start">
+                    <span className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5 flex-shrink-0">2</span>
+                    <p className="text-gray-700">I'll show you exactly what's broken and 2-3 quick fixes you can implement immediately</p>
+                  </div>
+                  <div className="flex items-start">
+                    <span className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5 flex-shrink-0">3</span>
+                    <p className="text-gray-700">Get a detailed plan and cost breakdown if you want help fixing it</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Enhanced CTA Section */}
+              <div className="bg-gradient-to-br from-dark to-gray-800 rounded-xl p-8 text-center mb-8">
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
+                  Ready to Fix This?
+                </h3>
+                <p className="text-gray-300 mb-6 text-lg">
+                  No pitch. No pressure. Just a technical walkthrough of your setup.
+                </p>
                 <a
                   href="https://growthstackhq.com/discovery-call"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block bg-primary hover:bg-red-600 text-white font-semibold px-8 py-4 rounded-lg text-lg transition-colors"
+                  className="inline-block bg-primary hover:bg-red-600 text-white font-bold px-10 py-4 rounded-lg text-xl transition-all transform hover:scale-105 shadow-lg"
                 >
-                  Book a 20-Minute Diagnostic Call
+                  Book a 15-Min Diagnostic Call
                 </a>
-                <p className="text-sm text-gray-600 mt-4">
-                  No pressure. We'll look at your setup and tell you exactly what we'd fix.
+                <p className="text-gray-400 text-sm mt-4">
+                  Usually spots $10k-50k/year in wasted spend or missed revenue
                 </p>
               </div>
+
+              {/* What You Told Us - Collapsible/Clean */}
+              <details className="bg-gray-50 rounded-lg p-6">
+                <summary className="font-semibold text-dark cursor-pointer hover:text-primary transition-colors">
+                  What you told us (click to expand)
+                </summary>
+                <div className="mt-4 space-y-3 text-sm text-gray-600">
+                  {Object.entries(answers).map(([key, value]) => {
+                    const question = questions.find(q => q.id === key);
+                    return (
+                      <div key={key} className="border-l-2 border-gray-300 pl-3">
+                        <span className="font-medium text-dark">{question?.question}</span>
+                        <br />
+                        <span className="text-gray-600">{getOptionLabel(key, value)}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </details>
             </div>
           )}
           
