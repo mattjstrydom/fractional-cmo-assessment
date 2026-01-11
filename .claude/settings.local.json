@@ -10,7 +10,8 @@
       "Bash(vercel:*)",
       "Bash(cat:*)",
       "Bash(npm install:*)",
-      "Bash(git config:*)"
+      "Bash(git config:*)",
+      "Bash(git filter-branch:*)"
     ]
   }
 }
