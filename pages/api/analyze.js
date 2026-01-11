@@ -83,7 +83,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { answers, email } = req.body;
+  const { answers, firstName, email } = req.body;
 
   if (!answers) {
     return res.status(400).json({ error: 'Missing required fields' });
@@ -153,6 +153,7 @@ Write the assessment now based on their specific answers. Be specific, be direct
     if (email) {
       // Send to n8n webhook
       const webhookPromise = axios.post(N8N_WEBHOOK_URL, {
+        firstName,
         email,
         answers: formatted,
         assessment,
@@ -168,6 +169,7 @@ Write the assessment now based on their specific answers. Be specific, be direct
         `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${AIRTABLE_TABLE_NAME}`,
         {
           fields: {
+            'First Name': firstName,
             'Email': email,
             'ARR': formatted.arr,
             'Team Size': formatted.team_size,

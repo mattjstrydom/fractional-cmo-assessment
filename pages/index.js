@@ -106,6 +106,7 @@ export default function Home() {
   const [screen, setScreen] = useState('landing'); // landing, quiz, loading, results
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
+  const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
   const [assessment, setAssessment] = useState('');
   const [loading, setLoading] = useState(false);
@@ -180,20 +181,25 @@ export default function Home() {
 
   const handleEmailSubmit = async (e) => {
     e.preventDefault();
+    if (!firstName || firstName.trim() === '') {
+      setError('Please enter your first name');
+      return;
+    }
     if (!email || !email.includes('@')) {
       setError('Please enter a valid email address');
       return;
     }
-    
+
     setLoading(true);
     setError('');
-    
+
     try {
       const response = await axios.post('/api/analyze', {
         answers,
+        firstName,
         email
       });
-      
+
       setAssessment(response.data.assessment);
       setScreen('results');
     } catch (err) {
@@ -328,7 +334,7 @@ export default function Home() {
 
               <form onSubmit={handleEmailSubmit} className="max-w-md mx-auto">
                 <p className="text-sm text-gray-700 mb-2">
-                  Enter your email and we'll send your assessment
+                  {email ? 'Enter your details and we\'ll send your assessment' : 'Enter your email and we\'ll send your assessment'}
                 </p>
                 <p className="text-xs text-gray-500 mb-4 text-center">
                   (or wait and we'll show it here)
@@ -341,6 +347,16 @@ export default function Home() {
                   className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg mb-3 focus:border-primary focus:outline-none"
                   required
                 />
+                {email && email.includes('@') && (
+                  <input
+                    type="text"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    placeholder="First name"
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg mb-3 focus:border-primary focus:outline-none"
+                    required
+                  />
+                )}
                 {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
                 <button
                   type="submit"
