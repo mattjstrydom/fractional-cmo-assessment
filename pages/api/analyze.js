@@ -177,8 +177,7 @@ Write the assessment now based on their specific answers. Be specific, be direct
             'Challenges': formatted.challenges,
             'Dedicated Person': formatted.dedicated_person,
             'Budget': formatted.budget,
-            'Assessment': assessment,
-            'Timestamp': new Date().toISOString()
+            'Assessment': assessment
           }
         },
         {

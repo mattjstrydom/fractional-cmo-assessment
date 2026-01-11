@@ -224,6 +224,7 @@ export default function Home() {
       <Head>
         <title>GTM Stack Assessment | GrowthStack</title>
         <meta name="description" content="Find out if your GTM tech stack is actually working for your business" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
       </Head>
 
       <div className="min-h-screen bg-dark flex items-center justify-center p-4">
