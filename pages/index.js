@@ -352,7 +352,7 @@ export default function Home() {
           )}
 
           {screen === 'results' && (
-            <div className="bg-white rounded-lg p-6 md:p-8 max-w-4xl mx-auto">
+            <div className="bg-white rounded-lg p-6 md:p-8 max-w-5xl mx-auto">
               {/* Header with Status Badge */}
               <div className="text-center mb-8">
                 <div className="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-4">
