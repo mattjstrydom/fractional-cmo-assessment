@@ -425,11 +425,8 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="inline-block bg-primary hover:bg-red-600 text-white font-bold px-10 py-4 rounded-lg text-xl transition-all transform hover:scale-105 shadow-lg"
                 >
-                  Book a 15-Min Diagnostic Call
+                  Book a Free Diagnostic Call
                 </a>
-                <p className="text-gray-400 text-sm mt-4">
-                  Usually spots $10k-50k/year in wasted spend or missed revenue
-                </p>
               </div>
 
               {/* What You Told Us - Collapsible/Clean */}
