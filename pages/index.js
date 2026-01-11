@@ -228,7 +228,7 @@ export default function Home() {
       </Head>
 
       <div className="min-h-screen bg-dark flex items-center justify-center p-4">
-        <div className="max-w-5xl w-full">
+        <div className={`w-full ${screen === 'results' ? 'max-w-5xl' : 'max-w-2xl'}`}>
           
           {screen === 'landing' && (
             <div className="text-center">
@@ -355,7 +355,7 @@ export default function Home() {
           )}
 
           {screen === 'results' && (
-            <div className="bg-white rounded-lg p-6 md:p-8 max-w-5xl mx-auto">
+            <div className="bg-white rounded-lg p-8 md:p-12 max-w-5xl mx-auto">
               {/* Header with Status Badge */}
               <div className="text-center mb-8">
                 <div className="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-4">
