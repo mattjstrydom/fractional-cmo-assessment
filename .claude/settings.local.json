@@ -12,7 +12,9 @@
       "Bash(npm install:*)",
       "Bash(git config:*)",
       "Bash(git filter-branch:*)",
-      "Bash(node test-airtable.js:*)"
+      "Bash(node test-airtable.js:*)",
+      "Bash(xcopy:*)",
+      "Bash(powershell -Command \"Copy-Item -Path ''.'' -Destination ''..\\\\fractional-cmo-assessment'' -Recurse\")"
     ]
   }
 }

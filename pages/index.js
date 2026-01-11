@@ -8,96 +8,96 @@ const questions = [
     question: "What's your current ARR?",
     type: 'single',
     options: [
-      { value: 'under_1m', label: 'Under $1M' },
-      { value: '1m_5m', label: '$1M - $5M' },
-      { value: '5m_10m', label: '$5M - $10M' },
-      { value: '10m_20m', label: '$10M - $20M' },
-      { value: '20m_plus', label: '$20M+' }
+      { value: 'under_5m', label: 'Under $5M' },
+      { value: '5m_15m', label: '$5M - $15M' },
+      { value: '15m_30m', label: '$15M - $30M' },
+      { value: '30m_50m', label: '$30M - $50M' },
+      { value: '50m_plus', label: '$50M+' }
     ]
   },
   {
     id: 'team_size',
-    question: 'How many people on your team?',
+    question: 'How many people are on your marketing team?',
     type: 'single',
     options: [
-      { value: '1_10', label: '1-10' },
-      { value: '11_25', label: '11-25' },
-      { value: '26_50', label: '26-50' },
-      { value: '51_100', label: '51-100' },
-      { value: '100_plus', label: '100+' }
+      { value: 'just_me', label: 'Just me (founder/CEO)' },
+      { value: '1_2', label: '1-2 people' },
+      { value: '3_5', label: '3-5 people' },
+      { value: '6_10', label: '6-10 people' },
+      { value: '10_plus', label: '10+ people' }
     ]
   },
   {
-    id: 'crm',
-    question: 'What CRM are you currently using?',
+    id: 'strategy',
+    question: 'Do you have a clear marketing strategy documented?',
     type: 'single',
     options: [
-      { value: 'hubspot', label: 'HubSpot' },
-      { value: 'pipedrive', label: 'Pipedrive' },
-      { value: 'salesforce', label: 'Salesforce' },
-      { value: 'activecampaign', label: 'ActiveCampaign' },
-      { value: 'other', label: 'Other' },
-      { value: 'none', label: 'None yet' }
+      { value: 'yes_following', label: 'Yes, and we follow it' },
+      { value: 'have_dont_use', label: "We have one but don't really use it" },
+      { value: 'rough_ideas', label: 'We have rough ideas but nothing documented' },
+      { value: 'no_strategy', label: "No strategy, we're figuring it out as we go" }
     ]
   },
   {
-    id: 'response_time',
-    question: 'How long does it typically take for your team to respond to a new lead?',
+    id: 'approach',
+    question: 'How would you describe your current marketing approach?',
     type: 'single',
     options: [
-      { value: 'under_30min', label: 'Under 30 minutes' },
-      { value: '30min_2hrs', label: '30 minutes - 2 hours' },
-      { value: '2_4hrs', label: '2-4 hours' },
-      { value: '4_8hrs', label: '4-8 hours' },
-      { value: '8hrs_plus', label: '8+ hours' },
-      { value: 'not_sure', label: 'Not sure' }
-    ]
-  },
-  {
-    id: 'outbound',
-    question: 'Are you currently running cold outbound campaigns?',
-    type: 'single',
-    options: [
-      { value: 'yes', label: 'Yes' },
-      { value: 'no', label: 'No' },
-      { value: 'planning', label: 'Planning to' }
+      { value: 'focused', label: 'Focused on a few channels that work' },
+      { value: 'trying_everything', label: 'Trying everything to see what sticks' },
+      { value: 'following_competitors', label: 'Following what competitors do' },
+      { value: 'reactive', label: 'Reacting to whatever the sales team asks for' },
+      { value: 'inconsistent', label: 'We have a plan but execution is inconsistent' }
     ]
   },
   {
     id: 'challenges',
-    question: "What's your biggest GTM challenge right now? (Pick top 2)",
+    question: "What's your biggest marketing challenge right now? (Pick top 2)",
     type: 'multiple',
     max: 2,
     options: [
-      { value: 'slow_response', label: 'Slow lead response' },
-      { value: 'data_quality', label: 'Data quality issues' },
-      { value: 'reporting', label: 'Poor reporting' },
-      { value: 'integrations', label: "Tools don't talk to each other" },
-      { value: 'adoption', label: "Team isn't using the tools" },
-      { value: 'other', label: 'Something else' }
+      { value: 'pipeline', label: 'Not generating enough pipeline' },
+      { value: 'alignment', label: "Marketing and sales aren't aligned" },
+      { value: 'roi', label: "Can't prove marketing ROI" },
+      { value: 'channels', label: "Don't know which channels to invest in" },
+      { value: 'capacity', label: 'Team is stretched too thin' },
+      { value: 'budget', label: "Budget isn't being used effectively" }
     ]
   },
   {
-    id: 'dedicated_person',
-    question: 'Do you have someone dedicated to managing your GTM tools?',
+    id: 'strategy_changes',
+    question: 'How often does your marketing strategy change?',
     type: 'single',
     options: [
-      { value: 'full_time', label: 'Yes, full-time' },
-      { value: 'part_time', label: 'Yes, part-time' },
-      { value: 'no', label: 'No' },
-      { value: 'thats_me', label: "That's me" }
+      { value: 'rarely', label: 'Rarely, we stick to our plan' },
+      { value: 'quarterly', label: 'Every quarter based on results' },
+      { value: 'monthly', label: 'Monthly, we adjust as we go' },
+      { value: 'constantly', label: "Constantly, based on what's urgent" },
+      { value: 'no_strategy', label: "We don't really have a strategy to change" }
     ]
   },
   {
     id: 'budget',
-    question: 'What\'s your budget for fixing this?',
+    question: "What's your monthly marketing budget?",
     type: 'single',
     options: [
-      { value: 'under_5k', label: 'Under $5k' },
-      { value: '5k_15k', label: '$5k - $15k' },
-      { value: '15k_30k', label: '$15k - $30k' },
-      { value: '30k_plus', label: '$30k+' },
-      { value: 'not_sure', label: 'Not sure yet' }
+      { value: 'under_10k', label: 'Under $10k' },
+      { value: '10k_25k', label: '$10k - $25k' },
+      { value: '25k_50k', label: '$25k - $50k' },
+      { value: '50k_100k', label: '$50k - $100k' },
+      { value: '100k_plus', label: '$100k+' }
+    ]
+  },
+  {
+    id: 'need',
+    question: 'What do you need most right now?',
+    type: 'single',
+    options: [
+      { value: 'strategy', label: 'Strategic direction and planning' },
+      { value: 'execution', label: 'Help executing our current plan' },
+      { value: 'team_building', label: 'Someone to build a marketing team' },
+      { value: 'all', label: 'All of the above' },
+      { value: 'not_sure', label: 'Not sure' }
     ]
   }
 ];
@@ -228,8 +228,8 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>GTM Stack Assessment | GrowthStack</title>
-        <meta name="description" content="Find out if your GTM tech stack is actually working for your business" />
+        <title>Marketing Assessment | Fractional CMO</title>
+        <meta name="description" content="Find out if your marketing is actually driving revenue" />
         <link rel="icon" type="image/png" href="/favicon.png" />
       </Head>
 
@@ -246,10 +246,10 @@ export default function Home() {
                 />
               </div>
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-                Is Your GTM Stack Actually Working For You?
+                Is Your Marketing Actually Driving Revenue?
               </h1>
               <p className="text-xl text-gray-300 mb-8">
-                Find out in 2 minutes if your GTM stack is helping or hurting your growth.
+                Take this 2-minute assessment to find out if you need a marketing strategy overhaul or just better execution.
               </p>
               <button
                 onClick={() => setScreen('quiz')}
@@ -326,7 +326,7 @@ export default function Home() {
                 <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
               </div>
               <h2 className="text-2xl font-bold text-dark mb-4">
-                Analyzing your GTM stack...
+                Analyzing your marketing...
               </h2>
               <p className="text-gray-600 mb-8">
                 This can take up to 1 minute. Don't want to wait?
@@ -377,10 +377,10 @@ export default function Home() {
                   ✓ Assessment Complete
                 </div>
                 <h2 className="text-3xl md:text-4xl font-bold text-dark mb-2">
-                  Your GTM Stack Assessment
+                  Your Marketing Assessment
                 </h2>
                 <p className="text-gray-600">
-                  Here's what we found based on your answers
+                  Based on what you shared, here's what I'm seeing
                 </p>
               </div>
 
@@ -413,15 +413,15 @@ export default function Home() {
                 <div className="space-y-3">
                   <div className="flex items-start">
                     <span className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5 flex-shrink-0">1</span>
-                    <p className="text-gray-700">Book a 15-minute diagnostic call where we'll screen share your actual setup</p>
+                    <p className="text-gray-700">Book a 30-minute strategy call to dig into your specific situation</p>
                   </div>
                   <div className="flex items-start">
                     <span className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5 flex-shrink-0">2</span>
-                    <p className="text-gray-700">We'll help you spot what's broken and 2-3 quick fixes you can implement immediately</p>
+                    <p className="text-gray-700">We'll identify what's actually broken and what you should focus on first</p>
                   </div>
                   <div className="flex items-start">
                     <span className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5 flex-shrink-0">3</span>
-                    <p className="text-gray-700">Get a detailed plan and cost breakdown if you want help fixing it</p>
+                    <p className="text-gray-700">Get a clear roadmap for fixing your marketing (with or without our help)</p>
                   </div>
                 </div>
               </div>
@@ -432,15 +432,15 @@ export default function Home() {
                   Ready to Fix This?
                 </h3>
                 <p className="text-gray-300 mb-6 text-lg">
-                  No pitch. No pressure. Just a technical walkthrough of your setup.
+                  No pitch. No pressure. Just an honest conversation about what's working and what's not.
                 </p>
                 <a
-                  href="https://growthstackhq.com/discovery-call?utm_source=assessment&utm_medium=results&utm_campaign=gtm_stack_assessment"
+                  href="https://calendly.com/fractional-cmo/strategy-call"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block bg-primary hover:bg-red-600 text-white font-bold px-10 py-4 rounded-lg text-xl transition-all transform hover:scale-105 shadow-lg"
                 >
-                  Book a Free Diagnostic Call
+                  Book Your Strategy Call
                 </a>
               </div>
 

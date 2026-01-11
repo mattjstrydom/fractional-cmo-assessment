@@ -10,60 +10,60 @@ const AIRTABLE_TABLE_NAME = process.env.AIRTABLE_TABLE_NAME;
 const formatAnswers = (answers) => {
   const mappings = {
     arr: {
-      under_1m: 'Under $1M',
-      '1m_5m': '$1-5M',
-      '5m_10m': '$5-10M',
-      '10m_20m': '$10-20M',
-      '20m_plus': '$20M+'
+      under_5m: 'Under $5M',
+      '5m_15m': '$5M-$15M',
+      '15m_30m': '$15M-$30M',
+      '30m_50m': '$30M-$50M',
+      '50m_plus': '$50M+'
     },
     team_size: {
-      '1_10': '1-10 people',
-      '11_25': '11-25 people',
-      '26_50': '26-50 people',
-      '51_100': '51-100 people',
-      '100_plus': '100+ people'
+      just_me: 'Just me (founder/CEO)',
+      '1_2': '1-2 people',
+      '3_5': '3-5 people',
+      '6_10': '6-10 people',
+      '10_plus': '10+ people'
     },
-    crm: {
-      hubspot: 'HubSpot',
-      pipedrive: 'Pipedrive',
-      salesforce: 'Salesforce',
-      activecampaign: 'ActiveCampaign',
-      other: 'Other CRM',
-      none: 'No CRM yet'
+    strategy: {
+      yes_following: 'Yes, and we follow it',
+      have_dont_use: "Have one but don't really use it",
+      rough_ideas: 'Rough ideas but nothing documented',
+      no_strategy: "No strategy, figuring it out as we go"
     },
-    response_time: {
-      under_30min: 'Under 30 minutes',
-      '30min_2hrs': '30 minutes to 2 hours',
-      '2_4hrs': '2-4 hours',
-      '4_8hrs': '4-8 hours',
-      '8hrs_plus': '8+ hours',
-      not_sure: 'Not sure'
-    },
-    outbound: {
-      yes: 'Yes',
-      no: 'No',
-      planning: 'Planning to'
+    approach: {
+      focused: 'Focused on a few channels that work',
+      trying_everything: 'Trying everything to see what sticks',
+      following_competitors: 'Following what competitors do',
+      reactive: 'Reacting to sales team requests',
+      inconsistent: 'Have a plan but execution is inconsistent'
     },
     challenges: {
-      slow_response: 'Slow lead response',
-      data_quality: 'Data quality issues',
-      reporting: 'Poor reporting',
-      integrations: 'Tools don\'t talk to each other',
-      adoption: 'Team isn\'t using the tools',
-      other: 'Something else'
+      pipeline: 'Not generating enough pipeline',
+      alignment: "Marketing and sales aren't aligned",
+      roi: "Can't prove marketing ROI",
+      channels: "Don't know which channels to invest in",
+      capacity: 'Team is stretched too thin',
+      budget: "Budget isn't being used effectively"
     },
-    dedicated_person: {
-      full_time: 'Yes, full-time',
-      part_time: 'Yes, part-time',
-      no: 'No',
-      thats_me: 'That\'s me (the founder/CEO)'
+    strategy_changes: {
+      rarely: 'Rarely, we stick to our plan',
+      quarterly: 'Every quarter based on results',
+      monthly: 'Monthly, we adjust as we go',
+      constantly: "Constantly, based on what's urgent",
+      no_strategy: "Don't have a strategy to change"
     },
     budget: {
-      under_5k: 'Under $5k',
-      '5k_15k': '$5k-15k',
-      '15k_30k': '$15k-30k',
-      '30k_plus': '$30k+',
-      not_sure: 'Not sure yet'
+      under_10k: 'Under $10k',
+      '10k_25k': '$10k-$25k',
+      '25k_50k': '$25k-$50k',
+      '50k_100k': '$50k-$100k',
+      '100k_plus': '$100k+'
+    },
+    need: {
+      strategy: 'Strategic direction and planning',
+      execution: 'Help executing our current plan',
+      team_building: 'Someone to build a marketing team',
+      all: 'All of the above',
+      not_sure: 'Not sure'
     }
   };
 
@@ -95,13 +95,13 @@ export default async function handler(req, res) {
     // Build the context string for Claude
     const context = `
 ARR: ${formatted.arr}
-Team Size: ${formatted.team_size}
-Current CRM: ${formatted.crm}
-Lead Response Time: ${formatted.response_time}
-Running Outbound: ${formatted.outbound}
+Marketing Team Size: ${formatted.team_size}
+Strategy Status: ${formatted.strategy}
+Current Approach: ${formatted.approach}
 Main Challenges: ${formatted.challenges}
-Dedicated Ops Person: ${formatted.dedicated_person}
-Budget: ${formatted.budget}
+Strategy Stability: ${formatted.strategy_changes}
+Monthly Budget: ${formatted.budget}
+Primary Need: ${formatted.need}
     `.trim();
 
     // Call Claude API
@@ -113,26 +113,46 @@ Budget: ${formatted.budget}
         messages: [
           {
             role: 'user',
-            content: `You're Matt from GrowthStack, a RevOps consultant who helps Series A-B SaaS companies fix their GTM infrastructure. You're reviewing a tech stack assessment someone just completed.
+            content: `You're Sarah Chen, a fractional CMO who's helped 30+ B2B SaaS companies build marketing engines that actually generate pipeline. You're direct, strategic, and you've seen every marketing mistake there is.
 
-Here's what they told you:
+Here's what this company told you:
 ${context}
 
-Write a 3-paragraph assessment in YOUR voice (direct, honest, no corporate buzzwords). Your style:
-- Talk like a founder to a founder, not a consultant to a prospect
-- Call out specific problems bluntly
-- Reference real patterns you see at companies this size
-- Be honest about whether their tools are right or wrong
+Write a 3-paragraph assessment that diagnoses their situation:
+
+PARAGRAPH 1: Identify the core problem
+- Reference their specific details (ARR, team size, budget)
+- Call out the real issue, not symptoms
+- Be direct about what you're seeing
+- Use numbers when relevant
+
+PARAGRAPH 2: Explain why this is happening
+- Connect the dots between their answers
+- Reference patterns you see at companies their size
+- Be specific about what typically breaks down
+- Show you understand their situation
+
+PARAGRAPH 3: What fixing this looks like
+- Give them a realistic path forward
+- Mention timeframes (e.g., "Usually takes 60-90 days to...")
+- Be honest about whether they need strategy or execution help
 - End with a clear next step
 
-Example of your voice:
-"Your setup is pretty common for a company at $7M - HubSpot is the right tool, but nobody's actually architected it properly. The 4-hour response time is the real killer here. You're probably spending $5-10k/month on outbound to generate leads, then losing 30-40% of them because nobody follows up fast enough. That's just money on fire.
+CRITICAL VOICE REQUIREMENTS:
+- Write in plain paragraphs, no headers or bullet points
+- Use "you" and "your" to keep it direct
+- No corporate buzzwords or consultant-speak
+- Be honest, even if it's uncomfortable
+- Reference specific details they shared
 
-The data quality issue is probably making everything worse. Bad data means broken workflows, which means automation doesn't fire, which means leads sit there. And without someone who actually owns this stuff, it's only going to get messier as you grow.
+EXAMPLE OF YOUR VOICE:
+"At $8M ARR with just you and one marketing person, you're way understaffed for what you're trying to do. The 'trying everything to see what sticks' approach made sense at $2M, but now it's killing you. You're probably burning $10-15k/month on channels that don't move the needle because nobody has time to actually analyze what's working.
 
-Here's what this usually looks like: spend 45-60 days fixing the foundation - clean routing, proper automation, data cleanup - and suddenly your response time drops to under 30 minutes. You're not changing tools, you're just making HubSpot actually work the way it should."
+The real problem isn't your budget or your team size - it's that you're running marketing like you're still early stage. Companies at your ARR need focus, not more experiments. Without a documented strategy, every new request from sales becomes a priority, and nothing actually gets finished. Your marketing person is probably drowning.
 
-Write the assessment now based on their specific answers. Be specific, be direct, be helpful.`
+Here's what this usually looks like to fix: spend 3-4 weeks building an actual strategy - pick 2-3 channels max, kill everything else, and focus on execution. Most companies at your stage need a fractional CMO to own strategy for 6 months while building out the execution team. The alternative is staying stuck in reactive mode while your competitors pull ahead."
+
+Now write the assessment based on their specific answers. Be direct, be helpful, be real.`
           }
         ]
       },
@@ -173,12 +193,12 @@ Write the assessment now based on their specific answers. Be specific, be direct
             'Email': email,
             'ARR': formatted.arr,
             'Team Size': formatted.team_size,
-            'CRM': formatted.crm,
-            'Response Time': formatted.response_time,
-            'Running Outbound': formatted.outbound,
+            'Strategy Status': formatted.strategy,
+            'Approach': formatted.approach,
             'Challenges': formatted.challenges,
-            'Dedicated Person': formatted.dedicated_person,
+            'Strategy Changes': formatted.strategy_changes,
             'Budget': formatted.budget,
+            'Primary Need': formatted.need,
             'Assessment': assessment
           }
         },
