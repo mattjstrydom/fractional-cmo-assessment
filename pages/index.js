@@ -243,8 +243,7 @@ export default function Home() {
                 Is Your GTM Stack Actually Working For You?
               </h1>
               <p className="text-xl text-gray-300 mb-8">
-                Find out in 2 minutes if your tech stack is helping or hurting your growth. 
-                Get a personalized assessment of what's working and what's broken.
+                Find out in 2 minutes if your GTM stack is helping or hurting your growth.
               </p>
               <button
                 onClick={() => setScreen('quiz')}
