@@ -420,7 +420,7 @@ export default function Home() {
                   No pitch. No pressure. Just a technical walkthrough of your setup.
                 </p>
                 <a
-                  href="https://growthstackhq.com/discovery-call"
+                  href="https://growthstackhq.com/discovery-call?utm_source=assessment&utm_medium=results&utm_campaign=gtm_stack_assessment"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block bg-primary hover:bg-red-600 text-white font-bold px-10 py-4 rounded-lg text-xl transition-all transform hover:scale-105 shadow-lg"
