@@ -228,7 +228,7 @@ export default function Home() {
       </Head>
 
       <div className="min-h-screen bg-dark flex items-center justify-center p-4">
-        <div className="max-w-2xl w-full">
+        <div className="max-w-5xl w-full">
           
           {screen === 'landing' && (
             <div className="text-center">
